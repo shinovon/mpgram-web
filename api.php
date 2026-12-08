@@ -1407,13 +1407,14 @@ try {
         try {
             if (!isParamEmpty('read') && isset($rawData['messages'][0])) {
                 $maxid = $rawData['messages'][0]['id'];
-                if ($thread != null) {
-                    $MP->messages->readDiscussion(peer: $peer, msg_id: (int) $thread, read_max_id: $maxid);
-                    $MP->messages->readMentions(peer: $peer, top_msg_id: (int) $thread);
+                if ((int) $peer < 0 && Magic::ZERO_CHANNEL_ID >= (int) $peer) {
+                    if ($thread != null) {
+                        $MP->messages->readDiscussion(peer: $peer, msg_id: (int) $thread, read_max_id: $maxid);
+                        $MP->messages->readMentions(peer: $peer, top_msg_id: (int) $thread);
+                    } else {
+                        $MP->messages->readMentions(peer: $peer);
+                    }
                     $MP->channels->readHistory(channel: $peer, max_id: $maxid);
-                } else if ((int) $peer < 0 && Magic::ZERO_CHANNEL_ID >= (int) $peer) {
-                    $MP->channels->readHistory(channel: $peer, max_id: $maxid);
-                    $MP->messages->readMentions(peer: $peer);
                 } else {
                     $MP->messages->readHistory(peer: $peer, max_id: $maxid);
                     $MP->messages->readMentions(peer: $peer);
@@ -1738,6 +1739,8 @@ try {
                             if ($thread) {
                                 $MP->messages->readDiscussion(peer: $peer, msg_id: $thread, read_max_id: $maxmsg);
                                 $MP->messages->readMentions(peer: $peer, top_msg_id: $thread);
+                            } else {
+                                $MP->messages->readMentions(peer: $peer);
                             }
                             $MP->channels->readHistory(channel: $peer, max_id: $maxmsg);
                         } else {
@@ -1803,12 +1806,14 @@ try {
         $maxid = (int) getParam('max');
         $thread = getParam('thread', null);
 
-        if ($thread != null) {
-            $MP->messages->readDiscussion(peer: $id, msg_id: (int) $thread, read_max_id: $maxid);
-            $MP->messages->readMentions(peer: $id, top_msg_id: (int) $thread);
-        } else if ((int) $id < 0 && Magic::ZERO_CHANNEL_ID >= (int) $id) {
+        if ((int) $id < 0 && Magic::ZERO_CHANNEL_ID >= (int) $id) {
+            if ($thread != null) {
+                $MP->messages->readDiscussion(peer: $id, msg_id: (int) $thread, read_max_id: $maxid);
+                $MP->messages->readMentions(peer: $id, top_msg_id: (int) $thread);
+            } else {
+                $MP->messages->readMentions(peer: $id);
+            }
             $MP->channels->readHistory(channel: $id, max_id: $maxid);
-            $MP->messages->readMentions(peer: $id);
         } else {
             $MP->messages->readHistory(peer: $id, max_id: $maxid);
             $MP->messages->readMentions(peer: $id);
