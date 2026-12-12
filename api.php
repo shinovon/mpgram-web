@@ -1818,6 +1818,8 @@ try {
             $MP->messages->readHistory(peer: $id, max_id: $maxid);
             $MP->messages->readMentions(peer: $id);
         }
+
+        json(['res' => 1]);
         break;
     case 'startBot':
         checkAuth();
