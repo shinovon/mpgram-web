@@ -660,7 +660,7 @@ function parseMessage($rawMessage, $media = false, $short = false): array
         }
     }
     if ($v >= 10 && isset($rawMessage['reactions'])) {
-        if ($v >= 13) {
+        if ($v >= 14) {
             $message['reacts'] = [];
             foreach (($rawMessage['reactions']['results'] ?? []) as $react) {
                 $r = ['count' => ($react['count'] ?? 0)];
