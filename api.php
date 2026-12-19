@@ -668,7 +668,7 @@ function parseMessage($rawMessage, $media = false, $short = false): array
                     $r['paid'] = true;
                 } else if (isset($react['document_id'])) {
                     $r['id'] = $react['document_id'];
-                } else {
+                } else if (isset($react['emoticon'])) {
                     $r['e'] = $react['emoticon'];
                 }
                 $message['reacts'][] = $r;
