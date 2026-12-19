@@ -193,8 +193,7 @@ function setupMadelineProto($user = null): void
     $sets->setAppInfo($app);
 
     $logger = $sets->getLogger();
-    $logger->setType(Logger::FILE_LOGGER);
-    $logger->setLevel(Logger::LEVEL_NOTICE);
+    $logger->setLevel(\danog\MadelineProto\Logger::LEVEL_NOTICE);
 
     $files = $sets->getFiles();
     $files->setUploadParallelChunks(8);
