@@ -191,6 +191,30 @@ function setupMadelineProto($user = null): void
         $app->setSystemVersion($_SERVER['HTTP_X_MPGRAM_SYSTEM']);
     }
     $sets->setAppInfo($app);
+
+    $logger = $sets->getLogger();
+    $logger->setType(Logger::FILE_LOGGER);
+    $logger->setLevel(Logger::LEVEL_NOTICE);
+
+    $files = $sets->getFiles();
+    $files->setUploadParallelChunks(8);
+    $files->setDownloadParallelChunks(8);
+
+    $peer = $sets->getPeer();
+    $peer->setFullFetch(false);
+    $peer->setCacheAllPeersOnStartup(false);
+
+    $db = $sets->getDb();
+    $db->setEnableMinDb(false);
+    $db->setEnableUsernameDb(true);
+    $db->setEnableFullPeerDb(false);
+    $db->setEnablePeerInfoDb(!defined('ENABLE_PEER_DB') || ENABLE_PEER_DB);
+
+    $c = $sets->getConnection();
+    $c->setTimeout(10);
+    $c->setRetry(false);
+    $c->setMaxMediaSocketCount(3);
+
     try {
         $MP = new \danog\MadelineProto\API(sessionspath . $user . '.madeline', $sets);
     } catch (Exception $e) {

@@ -42,7 +42,7 @@ try {
             $x = file_get_contents('./lastclean');
         } catch (Exception) {}
         if (!$x || (time() - (int)$x) > 30 * 60) {
-            exec("kill -9 `ps -ef | grep -v grep | grep 'MadelineProto worker' | awk '{print $2}'` > /dev/null &");
+            exec("kill -TERM `ps -ef | grep -v grep | grep 'MadelineProto worker' | awk '{print $2}'` > /dev/null &");
             file_put_contents('./lastclean', time());
         }
     }
