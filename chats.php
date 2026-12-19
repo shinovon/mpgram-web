@@ -35,7 +35,7 @@ function exceptions_error_handler($severity, $message, $filename, $lineno) {
 set_error_handler('exceptions_error_handler');
 
 try {
-    if (PHP_OS_FAMILY === "Linux") {
+    if (PHP_OS_FAMILY === "Linux" && function_exists('exec')) {
         // Automatically kill madeline sessions
         $x = false;
         try {

@@ -65,8 +65,8 @@ function removeSession($logout=false): void
                 } catch (Exception) {}
             }
             try {
-                if (PHP_OS_FAMILY === "Linux") {
-                    exec('kill -9 `ps -ef | grep -v grep | grep '.$user.'.madeline | awk \'{print $2}\'`');
+                if (PHP_OS_FAMILY === "Linux" && function_exists('exec')) {
+                    exec('kill -9 `ps -ef | grep -v grep | grep '.escapeshellarg($user.'.madeline').' | awk \'{print $2}\'`');
                 }
             } catch (Exception) {}
             MP::deleteSessionFile($user);
