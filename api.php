@@ -13,9 +13,9 @@ require_once("config.php");
 define("WINDOWS", stripos(PHP_OS, 'WIN') === 0);
 
 const def = 1;
-const API_VERSION = 12;
-const MIN_LOGIN_API_VERSION = API_VERSION - 1;
-const MIN_API_VERSION = 2;
+const API_VERSION = 13;
+const MIN_LOGIN_API_VERSION = 12;
+const MIN_API_VERSION = 12;
 
 use danog\MadelineProto\Magic;
 use function Amp\async;
@@ -2609,6 +2609,16 @@ try {
             $r['_'] = 0;
         }
         json($r);
+        break;
+    case 'stop':
+        checkAuth();
+        setupMadelineProto();
+
+        try {
+            $MP->stop();
+        } catch (Exception) {}
+
+        json(['res' => 1]);
         break;
     default:
         error(['message' => "Method \"$METHOD\" is undefined"]);
