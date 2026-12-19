@@ -9,8 +9,8 @@
 
 Usage example: `https://MPGRAM_INSTANCE/api.php?v=11&method=getPeer&id=nnmidlets`
 
-- Current version: 12
-- Minimum compatible version: 2
+- Current version: 13
+- Minimum compatible version: 12
 
 ## Methods rules
 - All methods require authorization, unless stated otherwise.
@@ -1592,6 +1592,22 @@ Object
 
 ---
 
+## `stop`
+
+### Description
+
+Stops MadelineProto worker
+
+Available since v13
+
+### Response
+
+Object
+
+- `res` (int): 1 if request completed successfully
+
+---
+
 # Additional endpoints
 
 ## `file.php`
@@ -1810,3 +1826,6 @@ v11:
 - `getPeerInfo`
 
 v12:
+
+v13:
+- `stop`
