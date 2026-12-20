@@ -1,5 +1,5 @@
---- vendor/danog/madelineproto/src/InternalDoc.php	2024-09-14 18:15:12.082109916 +0200
-+++ vendor/danog/madelineproto/src/InternalDoc.php	2024-09-14 18:17:57.592035611 +0200
+--- vendor/danog/madelineproto/src/InternalDoc.php
++++ vendor/danog/madelineproto/src/InternalDoc.php
 @@ -1388,10 +1388,14 @@
      /**
       * Gets info of the propic of a user.

@@ -27,6 +27,7 @@ You can deploy your own instance quickly with Docker Compose - [see how](https:/
 patch -p0 < patches/InternalDoc.php.patch
 patch -p0 < patches/Files.php.patch
 patch -p0 < patches/UpdateHandler.php.patch
+patch -p0 < patches/FilesLogic.php.patch
 ```
 - Make a background script that restarts php service at least every hour
 - For more details on installing MadelineProto <a href="https://docs.madelineproto.xyz/docs/REQUIREMENTS.html">see here</a>

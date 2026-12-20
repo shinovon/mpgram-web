@@ -1,0 +1,12 @@
+--- vendor/danog/madelineproto/src/MTProtoTools/FilesLogic.php
++++ vendor/danog/madelineproto/src/MTProtoTools/FilesLogic.php
+@@ -432,6 +432,9 @@
+         }
+         if (!$file instanceof LocalFile) {
+             // A string could come from anywhere, Telegram included: only an explicit LocalFile is read from disk.
++			if (\is_string($file)) {
++				$file = new \danog\MadelineProto\LocalFile($file);
++			} else
+             throw new InvalidArgumentException(\is_string($file)
+                 ? 'Pass a file path as new \\danog\\MadelineProto\\LocalFile($path), and a URL as new \\danog\\MadelineProto\\RemoteUrl($url): strings are not uploaded'
+                 : 'Cannot upload a '.get_debug_type($file));
