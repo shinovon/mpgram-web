@@ -662,7 +662,7 @@ function parseMessage($rawMessage, $media = false, $short = false): array
     }
     if ($v >= 10 && isset($rawMessage['reactions'])) {
         if ($v >= 14) {
-            $message['reacts'] = [];
+            $message['react'] = [];
             foreach (($rawMessage['reactions']['results'] ?? []) as $react) {
                 $r = ['count' => ($react['count'] ?? 0)];
                 if ($react['_'] == 'reactionPaid') {
@@ -672,7 +672,7 @@ function parseMessage($rawMessage, $media = false, $short = false): array
                 } else if (isset($react['emoticon'])) {
                     $r['e'] = $react['emoticon'];
                 }
-                $message['reacts'][] = $r;
+                $message['react'][] = $r;
             }
         } else {
             $count = 0;

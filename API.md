@@ -7,7 +7,7 @@
 >
 > **Instance owners are advised to block any suspicious-looking User-Agents and IP addresses from data-centers.**
 
-Usage example: `https://MPGRAM_INSTANCE/api.php?v=11&method=getPeer&id=nnmidlets`
+Usage example: `https://MPGRAM_INSTANCE/api.php?v=13&method=getPeer&id=nnmidlets`
 
 - Current version: 13
 - Minimum compatible version: 12
@@ -169,6 +169,12 @@ Object
   - `read` (int, optional): Message ID of max read message, present if discussion thread was read once.
 - `reacts` (object, optional): Reacts information. **since v10**
   - `count` (int): Count of reacts
+- `react` (array, optional): Reacts information. **FUTURE**
+  - React (object):
+    - count (int)
+    - paid (boolean, optional)
+    - id (long, optional) - Document ID.
+    - e (string, optional) - Emoticon.
 
 <details>
 <summary>Changes</summary>
@@ -256,7 +262,6 @@ Object
 Object
 
 - `id` (string): [Peer ID](#Peer-ID), negative integer
-- `type` (string): Type of chat. **deprecated, will be deleted in v11**
 - `t` (string): Title of chat
 - `name` (string, optional): Public link
 - `p` (boolean, optional): true if chat has photo. **since v5**
@@ -269,6 +274,9 @@ Object
 ### Removed since v5
 - `title` (string): Title of chat, **replaced by `t`**
 - `username` (string or null): Public link, **replaced by `name`**
+
+### Removed since v11
+- `type` (string): Type of chat.**
 
 </details>
 
@@ -504,7 +512,6 @@ Object
 # Peers methods
 
 ## `me`
-(Alias `getSelf` available since v2, **deprecated since v5**)
 
 ### Description
 Returns information about of logged user.
@@ -1075,7 +1082,6 @@ Object
 ---
 
 ## `sendBotCallback`
-(Alias `botCallback` available since v6, **deprecated since v10**)
 
 Available since v10
 
@@ -1825,8 +1831,6 @@ v11:
 - `sendVote`
 - `logout`
 - `getPeerInfo`
-
-v12:
 
 v13:
 - `stop`
