@@ -14,7 +14,7 @@ define("WINDOWS", stripos(PHP_OS, 'WIN') === 0);
 
 const def = 1;
 const API_VERSION = 13;
-const MIN_LOGIN_API_VERSION = 12;
+const MIN_LOGIN_API_VERSION = 13;
 const MIN_API_VERSION = 12;
 
 use danog\MadelineProto\Magic;
@@ -44,6 +44,7 @@ function json($json, $headers = true): void
         header("X-Server-Api-Version: $sv");
         if (defined('FILE_REWRITE') && FILE_REWRITE) header("X-file-rewrite-supported: 1");
         if (defined('CONVERT_VOICE_MESSAGES') && CONVERT_VOICE_MESSAGES) header("X-voice-conversion-supported: 1");
+        if (defined('CONVERT_TGS_STICKERS') && CONVERT_TGS_STICKERS) header("X-tgs-supported: 1");
         header("Content-Type: application/json");
     }
     echo json_encode($json, $c);

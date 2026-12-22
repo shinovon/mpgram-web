@@ -35,6 +35,7 @@ Usage example: `https://MPGRAM_INSTANCE/api.php?v=11&method=getPeer&id=nnmidlets
 - `X-Server-Api-Version`: Maximum supported API version
 - `X-file-rewrite-supported`: `1` If server supports `file/FILENAME?c=PEER_ID&m=MESSAGE_ID` links
 - `X-voice-conversion-supported`: `1` If server supports voice messages conversion
+- `X-tgs-supported`: `1` If server supports TGS stickers
 
 ## Authorization flow example
 
